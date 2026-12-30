@@ -37,7 +37,7 @@
 <div class="wrap lead">
 <div class="eyebrow"><svg><use href="#spark"/></svg>Open-source game template</div>
 <h1 id="heading">Make games<br><em>with Codex.</em></h1>
-<p>Describe your idea in plain English. Choose the art, rules and engine. Codex writes the code and tests your game.</p>
+<p>Pick your style, describe the game and open your first Codex chat with a ready-to-review prompt. No configuration files to edit.</p>
 <div class="buttons">
 <a class="btn primary" href="https://github.com/CodexGameStudio/codex-game-studio/releases/latest/download/Codex-Game-Studio.zip"><svg><use href="#download"/></svg>Download template</a>
 <a class="btn secondary" href="https://codexgamestudio.github.io/arcade/"><svg class="play" viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M4 2v16l14-8Z"/></svg>Play the demos</a>
@@ -51,17 +51,19 @@
 <h2>Start your first game</h2>
 <ol>
 <li><h3>Unzip the template</h3><p>Keep the extracted folder for future games. You’ll need <a href="https://openai.com/codex/">Codex</a> and <a href="https://www.python.org/downloads/">Python 3.11+</a> on your computer.</p></li>
-<li><h3>Create a game folder</h3><p>On Windows, double-click <code>New Project.cmd</code> and enter a new folder outside the template.</p>
-<details class="shell"><summary>Using macOS or Linux?</summary><p>Open a terminal in the extracted folder and run</p><pre><code>python3 studio.py init "$HOME/Games/MyGame"</code></pre></details>
+<li><h3>Create a game folder</h3><p>Open <code>Studio Launcher.cmd</code> on Windows. Choose a folder name, enter your idea and keep the defaults or customize the interview, engine and team.</p>
+<details class="shell"><summary>Using macOS or Linux?</summary><p>Open a terminal in the extracted folder and run</p><pre><code>python3 launcher.py</code></pre></details>
 </li>
-<li><h3>Start the interview</h3><p>Open the new folder in Codex. Paste your prompt into a fresh chat. Choose the features you want, then review the plan before you approve the first build.</p></li>
+<li><h3>Start the interview</h3><p>Choose <strong>Create &amp; open Codex</strong>. Confirm the folder, review the message and press Send. You approve the plan before building.</p></li>
 </ol>
+<p class="alternative">Already in a project? Build a prompt here instead. For the desktop launcher you need Python with Tk and a registered Codex app. <a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/START%20HERE.md">Other setup options →</a></p>
 </div>
 <div class="editor">
 <div class="editor-top"><span><span aria-hidden="true" class="terminal">&gt;_</span> Starter prompt</span><button id="idea" type="button"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c1 0 2.5-1 3.5-2.5M14.5 8.5C16 6.5 17 6 18 6h3m-4-4 4 4-4 4"/></svg>Try an idea</button></div>
 <div class="editor-body">
 <label for="concept">Your game idea</label>
 <textarea id="concept" rows="4" maxlength="8000" autocomplete="off" spellcheck="false" placeholder="What do you want to play?">I want a cozy sailing game where I guide lost boats home by lighting beacons on foggy islands.</textarea>
+<div id="choices"><label>Interview<select id="choice-0"><option>Guided</option><option>Quick</option><option>Let AI cook</option></select></label><label>Engine<select id="choice-1"><option>Help me choose</option><option>Unity</option><option>Godot</option><option>Unreal Engine</option><option>Web</option><option>Other</option></select></label><label>Team<select id="choice-2"><option>One chat</option><option>Specialists as needed</option><option>Departments</option></select></label><label>First goal<select id="choice-3"><option>Playable loop</option><option>Visual prototype</option><option>Technical prototype</option></select></label><label>Reports<select id="choice-4"><option>Concise</option><option>Explain as we go</option></select></label><button type="button" id="defaults">Reset choices</button></div>
 <div class="prompt"><strong>$new-game</strong> <span id="instructions">Prioritize graphics, engine, architecture and key features. By question 10, offer to continue, pause or let AI cook. If I delegate the rest, recommend answers and show me the roadmap and first milestone. Wait for my explicit approval before building.</span></div>
 <div class="copy-row"><button class="btn primary" id="copyPrompt" type="button"><svg><use href="#copy"/></svg>Copy prompt</button><span id="status" role="status">Includes your idea</span></div>
 <textarea id="manual" aria-label="Select and copy this prompt" readonly hidden rows="5"></textarea>
@@ -71,13 +73,13 @@
 </section>
 <section id="tools" class="band"><div class="wrap">
 <div class="eyebrow"><svg><use href="#spark"/></svg>Studio tools</div>
-<h2>What’s in the template?</h2>
+<h2>What does the studio handle?</h2>
 <div class="features">
-<div><span class="pixel" aria-hidden="true">01</span><h3>A director for your idea</h3><p>Five Codex skills cover the interview, engine setup, playable milestones, gameplay checks and build reviews. Resume your plan in a new chat.</p>
+<div><span class="pixel" aria-hidden="true">01</span><h3>A guided start</h3><p>The launcher creates your folder and prepares the first chat. Choose a guided interview, three questions or a proposed plan right away.</p>
 <a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/docs/Studio.md">See the workflow <svg><use href="#arrow"/></svg></a></div>
-<div><span class="pixel" aria-hidden="true">02</span><h3>Six optional specialists</h3><p>Bring in help for game design, gameplay code, art, playtesting, performance and builds. Choose a single chat or split work across your team.</p>
+<div><span class="pixel" aria-hidden="true">02</span><h3>One owner per task</h3><p>A local task board rejects duplicate claims for the same task name. The director can check assignments before bringing in a specialist.</p>
 <a href="https://github.com/CodexGameStudio/codex-game-studio/tree/main/.codex/agents">Explore the roles <svg><use href="#arrow"/></svg></a></div>
-<div><span class="pixel" aria-hidden="true">03</span><h3>Tests you can replay</h3><p>Ask Codex to test a real player journey and report what passed. Inspect screenshots and logs locally. Try the included Driftlight puzzle with keyboard or touch.</p>
+<div><span class="pixel" aria-hidden="true">03</span><h3>Shorter test reports</h3><p>A short report shows step results and flags missing playtests or evidence. Open the full logs only when you need the details.</p>
 <a href="./example/">Play Driftlight <svg><use href="#arrow"/></svg></a></div>
 </div></div></section>
 <section class="wrap faq" id="faq">

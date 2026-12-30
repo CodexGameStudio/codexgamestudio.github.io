@@ -56,3 +56,47 @@ button.addEventListener('click', async () => {
     statusText.textContent = 'Select and copy below.';
   }
 });
+
+// Keep the copyable message visible. No project path or concept leaves the page.
+const options = {
+  "Interview": {
+    "Guided": "Ask a few questions at a time and offer a handoff by question 10.",
+    "Quick": "Ask at most three key questions, then propose all remaining decisions.",
+    "Let AI cook": "I delegate the remaining design decisions. Go straight to a proposed plan."
+  },
+  "Engine": {
+    "Help me choose": "Recommend an engine for the full game.",
+    "Unity": "My preferred engine is Unity.",
+    "Godot": "My preferred engine is Godot.",
+    "Unreal Engine": "My preferred engine is Unreal Engine.",
+    "Web": "My preferred engine is Web.",
+    "Other": "My preferred engine is Other."
+  },
+  "Team": {
+    "One chat": "Keep implementation in one chat without delegation.",
+    "Specialists as needed": "Propose specialists only for independent work with a clear payoff.",
+    "Departments": "Propose persistent departments, ownership and permissions for review."
+  },
+  "First goal": {
+    "Playable loop": "First prove one playable loop with a failure and retry.",
+    "Visual prototype": "First prove the look in one controllable scene.",
+    "Technical prototype": "First test the riskiest technical assumption with a measurable target."
+  },
+  "Reports": {
+    "Concise": "Summarize changes, test evidence, gaps and the next step briefly.",
+    "Explain as we go": "Explain each milestone and test result in beginner-friendly language."
+  }
+};
+const choices = [...document.querySelectorAll('#choices select')];
+function customize() {
+  const parts = Object.values(options).map((group,i) => group[choices[i].value]);
+  parts.push('Preserve my existing answers. Separate my choices from recommendations. Wait for explicit plan approval before building.');
+  document.querySelector('#instructions').textContent = parts.join(' ');
+  reset();
+}
+choices.forEach(control => control.addEventListener('change', customize));
+document.querySelector('#defaults').addEventListener('click', () => {
+  choices.forEach(control => control.selectedIndex = 0);
+  customize();
+});
+customize();

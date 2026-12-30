@@ -124,3 +124,12 @@ footer .wrap{min-height:94px;justify-content:space-between;gap:20px}footer .wrap
 }
 @media(max-width:355px){.gitlink span{display:none}.buttons{flex-wrap:wrap}.btn{padding-inline:9px}.buttons a svg{display:none}.editor-top button svg,.terminal{display:none}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.btn{transition:none}}
+
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+#choices label{margin:0}
+#choices select{width:100%;background:#0d1121;color:var(--white);font:inherit;border:1px solid #414969;border-radius:8px;padding:10px 7px;margin-top:5px}
+#choices select:focus-visible{outline:2px solid var(--mint)}
+#defaults,.alternative a{color:var(--mint);font-weight:600}
+#defaults{font-size:14px;align-self:end;padding:10px 0}
+.alternative{font-size:15px;color:var(--text);margin-top:24px}
+@media(max-width:520px){#choices{grid-template-columns:minmax(0,1fr)}}
