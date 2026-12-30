@@ -17,6 +17,10 @@
   <div class="actions">
     <button id="open" class="secondary" hidden>Open project</button>
     <a class="secondary" id="home" href="https://codexgamestudio.github.io/" hidden>Back to studio</a>
+    <button class="gear secondary" id="settings" aria-label="Settings" aria-haspopup="dialog" aria-controls="config" title="Studio settings">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 4.1 10 2h4l.6 2.1 2.2.9 1.9-1.1 2.8 2.8-1.1 1.9.9 2.2 1.7.4v3.6l-2 .5-.9 2.1.9 1.7-2.6 2.4-1.7-1-2.1.8L14 23h-4l-.6-2.2-2.1-.9-1.8 1-2.6-2.6 1-1.9-.9-2.1-2-.5v-3.6l2-.5.9-2.1-1.1-1.8 2.7-2.6L7.2 5Z" transform="translate(.6 .1) scale(.95)"/><circle cx="12" cy="12" r="3.8"/></svg>
+      <span>Settings</span>
+    </button>
   </div>
 </div></header>
 <main class="wrap">
@@ -32,10 +36,6 @@
     <div>
       <h1 id="heading" tabindex="-1">Set up your studio</h1>
       <p id="subtitle"></p>
-      <section id="prefs" hidden>
-        <div id="plans"></div>
-        <div id="priorities"></div>
-      </section>
       <section id="game" hidden>
         <div class="field">
           <label for="name">Game folder name</label>
@@ -52,14 +52,17 @@
           <p class="tip">A sentence is enough. Include any dealbreakers or must-have features.</p>
         </div>
         <p id="locked" class="notice" hidden>Game decisions are already in review or production. Discuss scope or team changes with the director. You can still adjust how Codex works.</p>
+        <div id="visuals-group">
+          <div id="art-choices"></div>
+          <details id="art-details">
+            <summary>Visual details <span id="custom-label">Optional</span></summary>
+            <div class="field">
+              <label for="visuals">Describe the look you want</label>
+              <textarea id="visuals" rows="3" maxlength="1500" placeholder="Overhead camera, muted colors, pools of warm light and hand-drawn characters."></textarea>
+            </div>
+          </details>
+        </div>
         <div id="targets"></div>
-        <div id="team"></div>
-        <div id="basics"></div>
-        <details id="advanced" class="box">
-          <summary>Advanced settings <span>Reasoning, speed &amp; testing</span></summary>
-          <div id="tuning"></div>
-        </details>
-        <button class="link" id="reset">Restore recommended settings</button>
       </section>
       <section id="review" hidden>
         <div id="result" class="notice" role="status" hidden></div>
@@ -104,6 +107,25 @@
     </aside>
   </div>
 </main>
+<dialog id="config" aria-labelledby="config-title">
+  <div class="config-header between">
+    <h2 id="config-title">Studio settings</h2>
+    <button id="close" class="close" aria-label="Close without applying" autofocus>×</button>
+  </div>
+  <div class="config-content">
+    <p>Optional. Adjust the instructions for this project. Your Codex account and model settings stay unchanged.</p>
+    <div id="basics"></div>
+    <div id="team"></div>
+    <div id="tuning"></div>
+    <div id="plans"></div>
+    <p id="plan-note"></p>
+    <button class="link" id="reset">Restore studio defaults</button>
+  </div>
+  <div class="config-actions actions">
+    <button class="link" id="cancel">Cancel</button>
+    <button class="primary" id="apply">Apply settings</button>
+  </div>
+</dialog>
 <div id="tooltip" role="tooltip" hidden></div>
 <div id="toast" role="status" hidden></div>
 </body></html>

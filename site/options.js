@@ -2,12 +2,12 @@
 const studio = {
   "options": {
     "Interview": {
-      "Guided": "Ask a few questions at a time and offer a handoff by question 10.",
+      "Guided": "Offer a handoff by question 10.",
       "Quick": "Ask at most three key questions, then propose all remaining decisions.",
       "Draft for me": "I delegate the remaining design decisions. Go straight to a proposed plan."
     },
     "Engine": {
-      "Help me choose": "After learning my release target, art, gameplay and constraints, compare engines using official sources. Explain the best fit, tradeoff and a test. Never default to HTML.",
+      "Help me choose": "Compare engines for the release, gameplay and art using official sources. No HTML default.",
       "Unity": "Check my preference for Unity against my release goal.",
       "Godot": "Check my preference for Godot against my release goal.",
       "Unreal Engine": "Check my preference for Unreal Engine against my release goal.",
@@ -15,36 +15,38 @@ const studio = {
       "Other": "Ask which other engine I prefer."
     },
     "Team": {
-      "Specialists as needed": "Handle simple tasks directly. Propose parallel specialists only for independent work that shortens delivery or catches a distinct risk. No studio concurrency cap.",
+      "Studio chats": "After approval use one project. Only the director assigns work to recurring departments or temporary worker chats as needed. No subagents.",
+      "Specialists as needed": "Only the director may propose temporary subagents for independent work after approval. Handle simple tasks directly.",
       "One chat": "Work in one chat without delegation.",
-      "Departments": "Propose persistent departments for recurring work. Confirm chat creation and assignment permissions.",
-      "Hybrid": "Propose departments for ongoing ownership and temporary specialists for independent tasks. Confirm permissions."
+      "Departments": "Propose persistent department chats for recurring work. Only the director delegates. No subagents.",
+      "Hybrid": "Propose department chats plus director-only subagents for bounded work after approval. Departments never delegate."
     },
     "First goal": {
+      "Director recommends": "Recommend a small first build to test the biggest risk.",
       "Playable loop": "First prove one playable loop with a failure and retry.",
       "Visual prototype": "First prove the look in one controllable scene.",
       "Technical prototype": "First test the riskiest technical assumption with a measurable target."
     },
     "Reports": {
-      "Concise": "Summarize changes, test evidence, gaps and the next step briefly.",
+      "Concise": "Report changes, evidence and gaps briefly.",
       "Explain as we go": "Explain each milestone and test result in beginner-friendly language."
     },
     "Reasoning": {
-      "Match the task": "Keep routine changes direct. Reason deeply about risky design, correctness or repeated failures.",
+      "Match the task": "Match reasoning to risk. Handle simple work directly.",
       "Extra risk review": "Review edge cases and alternatives before high-impact or hard-to-reverse changes.",
       "Follow my settings": "Use my selected reasoning settings without suggesting changes."
     },
     "Fast mode advice": {
+      "No suggestions": "Do not enable or suggest Fast.",
       "When it helps": "Suggest Fast only when model response time delays useful work, never to speed up external builds.",
-      "During iteration": "Suggest Fast during repeated interactive edits if available and useful.",
-      "No suggestions": "Do not suggest speed changes."
+      "During iteration": "Suggest Fast during repeated interactive edits if available and useful."
     },
     "Playtest evidence": {
-      "Playable milestones": "Require a playtest with evidence for playable milestones.",
+      "Playable milestones": "Require playable milestone evidence.",
       "Every verification": "Require a playtest with evidence on every full verification. Use focused checks during iteration."
     },
     "Destination": {
-      "Undecided": "Establish how players will launch the finished game before choosing the engine.",
+      "Undecided": "Clarify the release target before choosing.",
       "PC or Steam": "Target an installed PC game. Confirm operating systems and whether Steam is required.",
       "Website": "Target a game playable from a web link. Check browser and device limits.",
       "Mobile": "Target a mobile app. Confirm devices, stores and touch controls.",
@@ -54,15 +56,51 @@ const studio = {
       "Other": "Clarify my specific release target before recommending an engine."
     },
     "Priority": {
-      "Balanced": "Prioritize working results, speed and quality. Avoid duplicate work.",
+      "Balanced": "Use compact handoffs, focused checks and one integrated verification per build.",
       "Speed": "Shorten the path to a tested playable result. Defer optional polish.",
       "Quality": "Prioritize feel and presentation. Review player-facing changes against the approved direction.",
       "Full review": "Audit each change against scope, edge cases and regressions. Record evidence and gaps.",
       "Save usage": "Minimize usage. Read only relevant files, reuse evidence when valid and keep essential tests."
+    },
+    "View": {
+      "Help me choose": "Recommend a camera and dimension.",
+      "2D": "Game view: 2D.",
+      "2D top-down": "Game view: 2D top-down.",
+      "2D side view": "Game view: 2D side view.",
+      "2D isometric": "Game view: 2D isometric.",
+      "2D fixed screen": "Game view: 2D fixed screen.",
+      "2.5D": "Game view: 2.5D.",
+      "3D": "Game view: 3D.",
+      "3D first-person": "Game view: 3D first-person.",
+      "3D third-person": "Game view: 3D third-person.",
+      "3D top-down": "Game view: 3D top-down.",
+      "3D isometric": "Game view: 3D isometric.",
+      "3D free camera": "Game view: 3D free camera.",
+      "3D fixed camera": "Game view: 3D fixed camera.",
+      "VR": "Game view: VR.",
+      "Custom": "Use my custom view."
+    },
+    "Art style": {
+      "Help me choose": "Recommend an art style.",
+      "Pixel art": "Art style: Pixel art.",
+      "Hand-drawn": "Art style: Hand-drawn.",
+      "Painted": "Art style: Painted.",
+      "Flat vector": "Art style: Flat vector.",
+      "Cartoon": "Art style: Cartoon.",
+      "Comic book": "Art style: Comic book.",
+      "Low-poly": "Art style: Low-poly.",
+      "Voxel": "Art style: Voxel.",
+      "Cel-shaded": "Art style: Cel-shaded.",
+      "Stylized 3D": "Art style: Stylized 3D.",
+      "Retro 3D": "Art style: Retro 3D.",
+      "Realistic": "Art style: Realistic.",
+      "Minimalist": "Art style: Minimalist.",
+      "Custom": "Use my custom art style."
     }
   },
-  "guard": "Follow my instructions. Label assumptions. Never invent work, features or test results.",
-  "approval": "Keep my answers. Separate choices from recommendations. Wait for explicit approval before building.",
+  "bible": "Write a full game bible in docs/Plan.md with gameplay, systems, content, visuals, release and acceptance tests for every feature ID. Map each ID exactly once across milestones M0 to M100. Check dependencies, exit tests and coverage both ways.",
+  "guard": "Follow my instructions. Flag assumptions. Never invent results.",
+  "approval": "Separate my choices from proposals. Wait for explicit approval before building.",
   "editable": [
     "Reports",
     "Reasoning",

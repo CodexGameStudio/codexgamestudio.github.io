@@ -123,10 +123,10 @@ footer .wrap{min-height:94px;justify-content:space-between;gap:20px}footer .wrap
 }
 .planner-preview-steps {
   border-block: 1px solid #3a445f;
-  margin: 21px 0 24px;
+  margin: 18px 0 23px;
 }
 .planner-preview-steps div {
-  padding: 12px 0;
+  padding: 13px 0;
 }
 .planner-preview-steps div + div {
   border-top: 1px solid var(--line);

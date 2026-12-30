@@ -56,12 +56,11 @@
 <aside class="planner-preview" aria-labelledby="planner-heading">
 <div class="planner-preview-heading">
 <h3 id="planner-heading">Try the planner online</h3>
-<p>Explore the recommended setup and copy a tailored prompt into Codex.</p>
+<p>Set up a draft in two steps. Open Settings for optional changes to your studio.</p>
 </div>
 <dl class="planner-preview-steps">
-<div><dt>Your priorities</dt><dd>Choose your Codex plan and what matters most, from speed to thorough review.</dd></div>
-<div><dt>Your game</dt><dd>Describe what players do and where they’ll play. Codex uses the interview to recommend an engine.</dd></div>
-<div><dt>Your first chat</dt><dd>Review the prompt and the suggested model, reasoning level and speed.</dd></div>
+<div><dt>Game</dt><dd>Describe your idea, game view and art style, then choose an engine. Select Help me choose for a recommendation that takes your release destination into account.</dd></div>
+<div><dt>Review</dt><dd>Check the draft and the first-chat guidance, then copy it into Codex.</dd></div>
 </dl>
 <a class="btn primary" href="site/setup.html">Open the online planner <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <p class="planner-preview-note">The online planner prepares prompt text. Use the downloaded launcher to create or open a local project.</p>
@@ -71,11 +70,11 @@
 <div class="eyebrow"><svg><use href="#spark"/></svg>Studio tools</div>
 <h2>What does the studio handle?</h2>
 <div class="features">
-<div><span class="pixel" aria-hidden="true">01</span><h3>A guided start</h3><p>The launcher creates your folder and prepares the first chat. Choose a guided interview, three questions or a proposed plan right away.</p>
+<div><span class="pixel" aria-hidden="true">01</span><h3>A guided start</h3><p>The launcher creates your folder and prepares the first chat. Describe your game, camera and art direction. The Director drafts a game bible and roadmap for your approval.</p>
 <a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/docs/Studio.md">See the workflow <svg><use href="#arrow"/></svg></a></div>
-<div><span class="pixel" aria-hidden="true">02</span><h3>One owner per task</h3><p>A local task board rejects duplicate claims for the same task name. The director can check assignments before bringing in a specialist.</p>
+<div><span class="pixel" aria-hidden="true">02</span><h3>One owner per task</h3><p>The Director owns the plan and integration. Use department chats for ongoing work and separate worker chats for useful independent jobs.</p>
 <a href="https://github.com/CodexGameStudio/codex-game-studio/tree/main/.codex/agents">Explore the roles <svg><use href="#arrow"/></svg></a></div>
-<div><span class="pixel" aria-hidden="true">03</span><h3>Shorter test reports</h3><p>A short report shows step results and flags missing playtests or evidence. Open the full logs only when you need the details.</p>
+<div><span class="pixel" aria-hidden="true">03</span><h3>Checkpoints you can verify</h3><p>See each checkpoint’s acceptance and exit tests. Short reports show what ran and flag missing playtest evidence.</p>
 <a href="./example/">Play Driftlight <svg><use href="#arrow"/></svg></a></div>
 </div></div></section>
 <section class="wrap faq" id="faq">
@@ -83,11 +82,11 @@
 <div class="questions">
 <details><summary>Where do I choose my model and reasoning?</summary><p>Use the control beneath the Codex composer before you send the first message. Open Advanced if Codex shows the Power slider. The launcher fills in the draft and leaves your Codex settings in your control. <a href="https://learn.chatgpt.com/docs/models?surface=app">See the model controls</a>.</p></details>
 <details><summary>Can I make a game without writing code?</summary><p>Yes. Describe what should happen, make creative decisions and let Codex implement the game. You may need to install an editor, sign in, approve permissions or try the build yourself. More complex games take multiple rounds of development and testing.</p></details>
-<details><summary>Which game engines can I use?</summary><p>There are profiles for Unity, Godot, Unreal and web projects, plus Blender for asset workflows. Other engines can use custom commands. For a first game, choose <strong>Help me choose</strong>. Describe where you want people to play, such as a website or a Steam release, and let Codex recommend an engine after the interview. Review its reasons and choose before production. Each game needs its own tests. <a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/docs/Engines.md">Read the engine guide</a>.</p></details>
-<details><summary>Can I update an existing project?</summary><p>Yes. Extract the new template separately and <a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/docs/Studio.md#update-an-existing-project">preview the interview update</a>. It checks for local edits and keeps your existing game and answers.</p></details>
-<details><summary>What happens before I approve?</summary><p>Choose <strong>Draft for me</strong> to have Codex propose the remaining design decisions for your review. By question 10, choose whether to delegate the rest, keep answering or pause. Codex saves the draft locally in <code>docs/Plan.md</code>. The studio pauses builds and setup commands until the director records your approval. This is a workflow safeguard. Review permissions before allowing any tool to change your files.</p></details>
+<details><summary>Which game engines can I use?</summary><p>There are profiles for Unity, Godot, Unreal and web projects, plus Blender for asset workflows. Other engines can use custom commands. For a first game, choose <strong>Help me choose</strong>. The planner asks where people should be able to play. The Director uses that destination and your full game requirements to recommend an engine. Review its reasons and choose before production. Each game needs its own tests. <a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/docs/Engines.md">Read the engine guide</a>.</p></details>
+<details><summary>Can I update an existing project?</summary><p>Yes. Extract the new template separately and <a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/docs/Studio.md#update-an-existing-project">preview the interview and guide update</a>. It checks for local edits. Your existing game retains its runner.</p></details>
+<details><summary>What happens before I approve?</summary><p>Choose <strong>Draft for me</strong> to have Codex propose the remaining design decisions for your review. By question 10, choose whether to delegate the rest, keep answering or pause. Codex drafts the game bible, named features and matching roadmap checkpoints in <code>docs/Plan.md</code>. Each checkpoint has acceptance and exit tests. The Director proposes a first build based on the risks that need testing. The studio pauses builds and setup commands until the director records your approval. This is a workflow safeguard. Review permissions before allowing any tool to change your files.</p></details>
 <details><summary>What does setup cost?</summary><p>The template is free under the MIT license. Setup makes no Codex request. Work you send to Codex can use your plan allowance or incur charges under your account’s billing. Fast can use more allowance or credits. Check <strong>Settings → Usage</strong> before a large run. <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">How Codex usage works</a>.</p></details>
-<details><summary>What can I do in the online planner?</summary><p>Choose preferences and copy a prompt with your idea. The planner builds it in your browser. The downloaded launcher adds project creation and can prefill the first Codex chat.</p></details>
+<details><summary>What can I do in the online planner?</summary><p>Enter your idea, choose a camera and art style, then review and copy a prompt. Use the Settings gear for plan guidance and optional studio changes. The planner prepares your prompt in the browser. The downloaded launcher adds project creation and can prefill the first Codex chat.</p></details>
 </div></section>
 </main>
 <footer><div class="wrap"><span>An independent <a href="https://github.com/CodexGameStudio">Codex Game Studio</a> project</span><div><a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/LICENSE">MIT license</a><a href="https://github.com/CodexGameStudio/codex-game-studio/issues">Report an issue</a></div></div></footer>

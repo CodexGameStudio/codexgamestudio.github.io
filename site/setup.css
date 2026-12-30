@@ -140,16 +140,11 @@ nav i{width:14px}
 .picker .pick{margin-bottom:5px}
 .picker .pick label{padding-top:10px;padding-bottom:10px}
 fieldset:has(.pick) legend{display:flex;gap:7px}
-#priorities fieldset{margin-bottom:0}
-#priorities .pick:last-child{margin-bottom:0}
 @media(max-width:400px){.picker>summary .badge{font-size:11px;padding:2px 5px}}
 @media(min-width:881px) and (max-height:940px){
 .top{height:66px}
 nav{margin:24px 0}
 #subtitle{margin:8px 0 18px}
-#plans fieldset{margin-bottom:16px}
-#priorities .pick label{padding-block:10px}
-#priorities .pick{margin-bottom:7px}
 .controls{margin-top:16px}
 .art{height:126px}
 .inside{padding:14px 22px 20px}
@@ -159,8 +154,50 @@ nav{margin:24px 0}
 @media(min-width:881px) and (max-height:800px){
 nav{margin:17px 0}
 h1{font-size:35px}
-#priorities .pick label{padding-block:7px}
-#plans fieldset{margin-bottom:12px}
 .art{height:100px}
 .inside dl>div{padding:3px 0}
+}
+body:has(dialog[open]){overflow:hidden}
+.gear svg{flex:none}
+.gear{color:var(--mint)}
+#config{color:var(--white);padding:0;background:var(--panel);border:1px solid #404862;border-radius:22px;width:min(620px,96vw);max-height:91dvh;box-shadow:0 24px 96px #02040fba}
+#config[open]{display:flex;flex-direction:column;overflow:hidden}
+#config::backdrop{background:#030615b8;backdrop-filter:blur(5px)}
+.config-header,.config-actions{padding:16px 25px;flex-shrink:0}
+.config-header{border-bottom:1px solid var(--line)}
+.config-header h2{margin:0;font-size:24px}
+.config-actions{justify-content:flex-end;border-top:1px solid var(--line);gap:24px}
+.close{font-size:26px;width:34px;height:34px;border-radius:50%;display:grid;place-content:center;color:var(--text)}
+.close:hover{background:var(--line);color:var(--white)}
+.config-content{overflow:auto;padding:19px 25px 22px;overscroll-behavior:contain;scrollbar-color:#576483 var(--input)}
+.config-content>p{font-size:15px;margin-bottom:22px}
+.config-content .picker[open]>div{max-height:none}
+#config #tooltip{color:#10152a}
+#config legend{font-size:16px}
+#config #reset{padding:8px 0}
+#team .pick:has(:checked){background:#142c35}
+#settings.modified::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--peach)}
+#config #plan-note{font-size:14px}
+@media(max-width:620px){
+.top .gear span{display:none}
+.top .gear{min-width:38px;width:38px;min-height:38px;border-radius:50%;padding:0}
+.top .actions{gap:6px;flex-wrap:nowrap}
+.top .secondary{font-size:12px;padding:7px 10px}
+.top{gap:5px}
+.config-header,.config-content,.config-actions{padding:15px}
+#config{max-height:95dvh}
+.config-content .badge{font-size:11px}
+}
+@media(max-width:375px){.brand img{width:26px}.brand{font-size:14px;gap:6px}.top .secondary{padding:6px 8px}.top .gear{width:34px;min-width:34px;min-height:34px}.top .gear.modified::after{position:absolute;transform:translate(13px,-13px)}}
+@media(max-height:420px){.config-header,.config-actions{padding-block:6px}.config-header h2{font-size:19px}}
+#art-choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+#art-choices fieldset{margin-bottom:0}
+#art-choices .picker>summary{font-size:15px;padding-inline:12px;gap:5px 8px}
+#art-choices .badge{font-size:11px;padding-inline:6px}
+#art-details{margin:10px 0 22px}
+#art-details>summary{color:var(--mint);font-size:14px;width:fit-content}
+#art-details>summary:after{margin-left:2px}
+#art-details .fieldname{font-size:15px}
+@media(max-width:1130px) and (min-width:881px),(max-width:595px){
+#art-choices{grid-template-columns:1fr;gap:21px}
 }
