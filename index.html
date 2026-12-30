@@ -62,7 +62,7 @@
 <div class="editor-body">
 <label for="concept">Your game idea</label>
 <textarea id="concept" rows="4" maxlength="8000" autocomplete="off" spellcheck="false" placeholder="What do you want to play?">I want a cozy sailing game where I guide lost boats home by lighting beacons on foggy islands.</textarea>
-<div class="prompt"><strong>$new-game</strong> <span id="instructions">Interview me about my idea. Suggest missing features and let me choose the engine, art direction and team. Show me the full roadmap and first playable milestone. Wait for my approval before building.</span></div>
+<div class="prompt"><strong>$new-game</strong> <span id="instructions">Prioritize graphics, engine, architecture and key features. By question 10, offer to continue, pause or let AI cook. If I delegate the rest, recommend answers and show me the roadmap and first milestone. Wait for my explicit approval before building.</span></div>
 <div class="copy-row"><button class="btn primary" id="copyPrompt" type="button"><svg><use href="#copy"/></svg>Copy prompt</button><span id="status" role="status">Includes your idea</span></div>
 <textarea id="manual" aria-label="Select and copy this prompt" readonly hidden rows="5"></textarea>
 <noscript>Copy the $new-game text above into Codex and add your game idea.</noscript>
@@ -85,7 +85,8 @@
 <div class="questions">
 <details><summary>Can I make a game without writing code?</summary><p>Yes. Describe what should happen, make creative decisions and let Codex implement the game. You may need to install an editor, sign in, approve permissions or try the build yourself. More complex games take multiple rounds of development and testing.</p></details>
 <details><summary>Which game engines can I use?</summary><p>There are profiles for Unity, Godot, Unreal and web projects, plus Blender for asset workflows. Other engines can use custom commands. You choose the target during planning. Each game needs its own tests. <a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/docs/Engines.md">Read the engine guide</a>.</p></details>
-<details><summary>What happens before I approve?</summary><p>Codex asks a few questions at a time and saves the draft locally in <code>docs/Plan.md</code>. The studio pauses builds and setup commands until the director records your approval. This is a workflow safeguard. Review permissions before allowing any tool to change your files.</p></details>
+<details><summary>Can I update an existing project?</summary><p>Yes. Extract the new template separately and <a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/docs/Studio.md#update-an-existing-project">preview the interview update</a>. It checks for local edits and keeps your existing game and answers.</p></details>
+<details><summary>What happens before I approve?</summary><p>Say “Let AI cook” anytime to get a proposed plan. By question 10, choose whether to delegate the rest, keep answering or pause. Codex saves the draft locally in <code>docs/Plan.md</code>. The studio pauses builds and setup commands until the director records your approval. This is a workflow safeguard. Review permissions before allowing any tool to change your files.</p></details>
 <details><summary>Is it free to use?</summary><p>The template and demo are free under the MIT license. Codex access, engine licenses, assets and other services may have their own costs or terms.</p></details>
 <details><summary>Where does my idea go?</summary><p>The prompt builder runs in this tab. It sends no game ideas to a server. Copy your prompt into Codex when you’re ready. Keep your own project separate from the public template.</p></details>
 </div></section>
