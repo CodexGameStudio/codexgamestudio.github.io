@@ -73,9 +73,10 @@ const options = {
     "Other": "My preferred engine is Other."
   },
   "Team": {
-    "One chat": "Keep implementation in one chat without delegation.",
-    "Specialists as needed": "Propose specialists only for independent work with a clear payoff.",
-    "Departments": "Propose persistent departments, ownership and permissions for review."
+    "Specialists as needed": "Handle simple tasks directly. Propose parallel specialists only for independent work that shortens delivery or catches a distinct risk. No studio concurrency cap.",
+    "One chat": "Work in one chat without delegation.",
+    "Departments": "Propose persistent departments for recurring work. Confirm chat creation and assignment permissions.",
+    "Hybrid": "Propose departments for ongoing ownership and temporary specialists for independent tasks. Confirm permissions."
   },
   "First goal": {
     "Playable loop": "First prove one playable loop with a failure and retry.",
@@ -85,12 +86,26 @@ const options = {
   "Reports": {
     "Concise": "Summarize changes, test evidence, gaps and the next step briefly.",
     "Explain as we go": "Explain each milestone and test result in beginner-friendly language."
+  },
+  "Reasoning": {
+    "Match the task": "Keep routine changes direct. Reason deeply about risky design, correctness or repeated failures.",
+    "Extra risk review": "Review edge cases and alternatives before high-impact or hard-to-reverse changes.",
+    "Follow my settings": "Use my selected reasoning settings without suggesting changes."
+  },
+  "Fast mode advice": {
+    "When it helps": "Suggest Fast only when model response time delays useful work, never to speed up external builds.",
+    "During iteration": "Suggest Fast during repeated interactive edits if available and useful.",
+    "No suggestions": "Do not suggest speed changes."
+  },
+  "Playtest evidence": {
+    "Playable milestones": "Require a playtest with evidence for playable milestones.",
+    "Every verification": "Require a playtest with evidence on every full verification. Use focused checks during iteration."
   }
 };
 const choices = [...document.querySelectorAll('#choices select')];
 function customize() {
   const parts = Object.values(options).map((group,i) => group[choices[i].value]);
-  parts.push('Preserve my existing answers. Separate my choices from recommendations. Wait for explicit plan approval before building.');
+  parts.push('Keep my answers. Separate choices from recommendations. Wait for explicit approval before building.');
   document.querySelector('#instructions').textContent = parts.join(' ');
   reset();
 }

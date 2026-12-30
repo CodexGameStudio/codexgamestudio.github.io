@@ -133,3 +133,7 @@ footer .wrap{min-height:94px;justify-content:space-between;gap:20px}footer .wrap
 #defaults{font-size:14px;align-self:end;padding:10px 0}
 .alternative{font-size:15px;color:var(--text);margin-top:24px}
 @media(max-width:520px){#choices{grid-template-columns:minmax(0,1fr)}}
+
+#choices #defaults{justify-self:start;padding:2px 0}
+.editor-body .scope{color:var(--muted);font-size:14px;margin-top:12px}
+.editor-body .prompt{line-height:1.5;font-size:13px}
