@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcade · Codex Game Studio</title>
+<meta name="description" content="Play Afterburn and Last Ember, two small browser games built with the Codex Game Studio workflow. Watch gameplay and see how the studio handles larger projects.">
+<link rel="icon" href="../site/controller.svg"><link rel="stylesheet" href="../site/style.css">
+<style>
+.wrap{max-width:1120px}header,article a,footer .wrap{display:flex;align-items:center;justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid var(--line)}header a:first-child{display:flex;align-items:center;gap:12px;font-weight:750}header a:last-child,aside a{color:var(--mint)}
+main{padding:48px 0 60px}h1{font:700 clamp(40px,5vw,68px)/1.1 system-ui;letter-spacing:-.055em;margin:9px 0 16px}
+p{color:var(--text);max-width:770px}small{font:bold 13px var(--mono);letter-spacing:.08em;color:var(--peach)}
+section{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:32px 0 44px}
+article{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+video{display:block;width:100%;aspect-ratio:16/9;background:#070613}
+article div{padding:22px 24px 12px;flex:1}article p{margin-top:9px;font-size:15px}
+article h2,aside h2{font:700 28px/1.25 system-ui;letter-spacing:-.04em;margin:6px 0}
+article a{background:var(--mint);color:var(--ink);margin:6px 24px 24px;border-radius:10px;padding:12px 18px;font-weight:750}
+article+article a{background:var(--peach)}article a:hover{filter:brightness(1.12)}
+aside{border-top:1px solid var(--line);padding-top:30px}aside p{margin:12px 0;max-width:900px}aside a{margin-right:18px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){section{grid-template-columns:1fr}main{padding:30px 0}header{font-size:14px}article div{padding:18px}article a{margin:8px 18px 18px}}
+</style></head>
+<body><header class="wrap"><a href="../"><img src="../site/controller.svg" width="34" alt="">Codex Game Studio</a><a href="../#start">Get started ↗</a></header>
+<main class="wrap">
+<small>STUDIO ARCADE</small><h1>Two games. One workflow.</h1>
+<p>We kept these demos deliberately simple. One track tests steering at speed. One duel tests the timing of a sword strike. Watch the clips below or play with a desktop keyboard.</p>
+<section aria-label="Playable demos">
+<article>
+<video controls muted playsinline preload="metadata" poster="afterburn.jpg" src="afterburn.webm" aria-label="Silent gameplay showing the hovercraft steering through neon gates"></video>
+<div><small>01　/　3D RACING · WEBGL 2</small><h2>Afterburn</h2>
+<p>Steer through at least eight of twelve gates as your hovercraft picks up speed.</p>
+<p>A / D or arrow keys to steer.</p></div>
+<a href="afterburn.html">Play Afterburn <span>→</span></a></article>
+<article>
+<video controls muted playsinline preload="metadata" poster="ember.jpg" src="ember.webm" aria-label="Silent gameplay showing a three-hit combo and a parry against the oni"></video>
+<div><small>02　/　2D FIGHTING · CANVAS</small><h2>Last Ember</h2>
+<p>Chain three strikes, dodge the oni’s armored swing or parry on gold to open a counterattack.</p>
+<p>A / D to move, W to jump, J to strike, K to parry, L to dash.</p></div>
+<a href="ember.html">Play Last Ember <span>→</span></a></article>
+</section>
+<aside><h2>Beyond the demos</h2>
+<p>These short games show one round of development. After the first playtest, the duel felt slow. We added combos, jumping strikes and dashes, then tested that players could win by attacking or countering. Browser tests also checked missed gates, defeat and restarting both games.</p>
+<p>For a larger game, Codex can turn your concept into a plan for approval, divide it into playable milestones and coordinate specialists for gameplay, art, performance and testing. The template includes profiles for Unity, Godot, Unreal Engine and web projects, plus Blender asset workflows. Each project needs its own tools, tests and playtesting.</p>
+<a href="../#start">Start your game</a><a href="https://github.com/CodexGameStudio/codex-game-studio/blob/main/docs/Engines.md">Explore engine profiles</a><a href="../example/">Play Driftlight on touch screens</a></aside>
+</main></body></html>
+
