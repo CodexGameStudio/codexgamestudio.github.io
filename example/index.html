@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driftlight · A lantern voyage</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; font: 16px/1.5 "Segoe UI",system-ui,sans-serif; color: #edf9fd }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 34%, #162e40, #081422 68%) }
+  main { width: min(94vw, 980px, max(640px, calc((100svh - 190px) * 1.55))); padding: 18px 0 22px }
+  header, footer, .meter, button, .keys, .stats { display: flex; align-items: center }
+  header, footer { justify-content: space-between; gap: 10px }
+  h1 { font: 600 clamp(27px,4.6vw,44px)/1.15 Georgia,serif; margin: 0; letter-spacing: -.045em }
+  h1 i { color: #88ebdb; font-weight: 400 }
+  .stats { gap: clamp(10px, 2vw, 26px); font-variant-numeric: tabular-nums; font-weight: 600 }
+  .meter { gap: 7px; color: #ffe197; font-size: 18px }
+  .meter svg { width: 25px; height: 25px }
+  #moves, .keys { color: #b5cedb; font-size: 14px; gap: 6px }
+  p { margin: 7px 0 16px; color: #c6e1ee; font-size: clamp(14px, 1.9vw, 16px) }
+  button { color: inherit; font-family: inherit; font-weight: 600; font-size: 14px; background: #193249; border: 1px solid #38586d; border-radius: 12px; cursor: pointer; padding: 10px 16px; gap: 8px; justify-content: center; touch-action: manipulation }
+  button:hover, button:active { background: #264961; border-color: #78b1ba }
+  button:focus-visible { outline: 3px solid #ffd274; outline-offset: 3px }
+  button svg { width: 16px; height: 16px }
+  .scene { isolation: isolate; position: relative; overflow: hidden; border-radius: 24px; border: 1px solid #345769; box-shadow: 0 15px 40px #0004 }
+  #lake { display: block; width: 100%; height: auto; touch-action: manipulation; user-select: none }
+  #ship { transition: transform .14s ease-out }
+  .touch { cursor: pointer }
+  .bob { animation: bob 3.2s ease-in-out infinite alternate }
+  .pulse { animation: pulse 1.8s ease-in-out infinite alternate }
+  @keyframes bob { from { transform: translateY(-2px) } to { transform: translateY(2px) } }
+  @keyframes pulse { from { opacity: .55 } to { opacity: 1 } }
+  @media (prefers-reduced-motion:reduce) { * { animation: none!important; transition: none!important } }
+  footer { margin: 14px 0 0; min-height: 32px }
+  #notice { color: #a2e6db; font: 500 15px/1.4 "Segoe UI",system-ui,sans-serif }
+  kbd { font-family: inherit; padding: 3px 7px; border: 1px solid #395467; background: #142b3e; border-radius: 6px }
+  .pad { display: none }
+  #win { position: absolute; inset: 0; background: #06152499; backdrop-filter: blur(3px); display: grid; place-content: center; text-align: center; justify-items: center }
+  #win[hidden] { display: none }
+  h2 { font: 600 clamp(25px,4vw,44px)/1.1 Georgia,serif; margin: 0; color: #fff1c7 }
+  #win button { background: #a2f0dd; color: #112f3b; border: none; font-size: 16px; padding: 14px 22px }
+  @media (pointer:coarse), (max-width:700px) {
+    .keys { display: none }
+    .pad { display: grid; grid-template-columns: repeat(3,62px); gap: 7px; justify-content: center; margin-top: 14px }
+    .pad button { min-height: 52px; font-size: 23px }
+    .pad button:first-child { grid-column: 2 }
+    .pad button:nth-child(2) { grid-column: 1 }
+    .scene { border-radius: 16px }
+    #notice { font-size: 14px }
+    footer { justify-content: center; text-align: center }
+    .stats { gap: 11px }
+    .meter { font-size: 15px; gap: 3px }
+    .meter svg { width: 19px }
+    #restart { padding: 8px }
+  }
+  @media(max-width:450px) {
+    .stats { gap: 8px }
+    #moves { font-size: 12px }
+    #restart span { display: none }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Drift<i>light</i></h1>
+    <div class="stats">
+      <span class="meter">
+        <svg viewBox="-14 -14 28 28" aria-hidden="true"><path d="M0 -13 Q2 -2 11 0 Q2 2 0 13 Q-2 2 -11 0 Q-2 -2 0 -13Z" fill="#ffdd84"/></svg>
+        <span id="lights">0 / 3</span>
+      </span>
+      <span id="moves">0 moves</span>
+      <button id="restart" aria-label="Restart voyage" title="Restart (R)">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10a7 7 0 1 1 2 5M3 3v7h7"/></svg>
+        <span>Restart</span>
+      </button>
+    </div>
+  </header>
+  <p id="goal">Gather the three stars and sail to the lighthouse. Can you do it in 18 moves?</p>
+  <div class="scene">
+    <svg id="lake" viewBox="0 0 960 620" role="img" aria-label="A paper boat navigates a starlit lake." aria-describedby="goal">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#131d48"/><stop offset=".55" stop-color="#474883"/>
+          <stop offset=".84" stop-color="#cf7589"/><stop offset="1" stop-color="#ffbc8b"/>
+        </linearGradient>
+        <linearGradient id="water" x2="0" y2="1">
+          <stop stop-color="#30748e"/><stop offset=".13" stop-color="#1c526e"/>
+          <stop offset=".62" stop-color="#103c58"/><stop offset="1" stop-color="#092a45"/>
+        </linearGradient>
+        <radialGradient id="haze"><stop stop-color="#febf9d" stop-opacity=".68"/><stop offset="1" stop-color="#fdab99" stop-opacity="0"/></radialGradient>
+        <radialGradient id="halo"><stop stop-color="#fff7ae"/><stop offset=".23" stop-color="#ffbf40" stop-opacity=".74"/><stop offset="1" stop-color="#ff8c1a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glow"><stop stop-color="#66ffdd" stop-opacity=".75"/><stop offset="1" stop-color="#29e4da" stop-opacity="0"/></radialGradient>
+        <path id="pine" d="M0 -43 -8 -25 -5 -26 -11 -13 -7 -14 -15 -1 -2 -3 -2 0H2V-3L15 -1 7 -14 11 -13 5 -26 8 -25Z"/>
+        <path id="spark" d="M0 -20 Q2 -3 15 0 Q2 3 0 20 Q-2 3 -15 0 Q-2 -3 0 -20Z"/>
+        <g id="island">
+          <ellipse cy="12" rx="46" ry="12" fill="#102b43"/>
+          <ellipse cy="10" rx="44" ry="10" fill="none" stroke="#77c3c7" opacity=".4" stroke-width="1.5"/>
+          <path d="M-40 11 -28 -8 -17 -9 -6 -26 13 -23 24 -5 33 -4 41 10 21 16 -17 17Z" fill="#29405b"/>
+          <path d="M-40 11 -28 -8 -17 -9 -6 -26 2 -10 -12 -4 -19 14Z" fill="#526887"/>
+          <path d="M-6 -26 13 -23 24 -5 2 -10Z" fill="#8195ab"/>
+          <path d="M-40 11 -28 5 -19 14 -12 -4 2 -10 11 4 24 -5 24 1 33 -4 41 10 21 16 -17 17Z" fill="#182e48"/>
+          <path d="M-34 9 -29 -11 -22 6 -17 -3 -18 12ZM20 13 30 -5 28 7 40 1 34 12Z" fill="#2b9387"/>
+          <path d="M-32 23h30m8 0h15m-39 5h33" stroke="#7dc5c9" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".55"/>
+        </g>
+        <g id="orb">
+          <ellipse cy="15" rx="40" ry="10" fill="#ffc686" opacity=".18"/>
+          <path d="M-23 15h19m8 0h14m-33 6H7m-16 6h12" stroke="#ffdf8a" stroke-linecap="round" stroke-width="2.5" opacity=".8"/>
+          <g class="bob">
+            <circle cy="-6" r="52" fill="url(#halo)" class="pulse"/>
+            <use href="#spark" transform="translate(0 -7) scale(1.2)" fill="#fff3b6" stroke="#ffc65a" stroke-width="1.4"/>
+            <use href="#spark" transform="translate(20 -22) scale(.32)" fill="#fff6c2"/>
+            <use href="#spark" transform="translate(-22 -2) scale(.26)" fill="#ffcb75"/>
+          </g>
+        </g>
+      </defs>
+      <rect width="960" height="152" fill="url(#sky)"/>
+      <g id="stars"></g>
+      <circle cx="625" cy="67" r="109" fill="url(#haze)"/>
+      <circle cx="625" cy="67" r="36" fill="#ffedca"/>
+      <g fill="none" stroke="#f8a497" stroke-width="4" opacity=".68" stroke-linecap="round">
+        <path d="M502 82h71m-49 8h72m-464 -17h119m-80 8h27M636 74h117m-98 -7h33"/>
+      </g>
+      <path d="M0 130 104 80 148 102 238 48 329 121 402 83 465 121 541 96 580 117 685 89 723 100 812 55 960 127V160H0Z" fill="#544775"/>
+      <path d="M174 86 238 48 272 76 243 66 229 75 228 63ZM758 83 812 55 850 74 817 68 802 71 808 63Z" fill="#c27e98"/>
+      <path d="M0 65 65 84 128 130 182 110 225 122 274 95 330 120 395 111 451 129 534 121 602 136 715 117 768 129 820 101 891 78 960 59V160H0Z" fill="#25385c"/>
+      <g id="trees" fill="#122f48"></g>
+      <rect y="148" width="960" height="472" fill="url(#water)"/>
+      <g id="ripples" stroke-linecap="round"></g>
+      <g id="routes" fill="none" stroke="#8ccdd3" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 9" opacity=".54"></g>
+      <g id="cells"></g>
+      <g transform="translate(870 211)">
+        <use href="#island" transform="scale(1.3 .82)"/>
+        <use href="#pine" transform="translate(25 1) scale(1 1.22)" fill="#105058"/>
+        <use href="#pine" transform="translate(37 3) scale(.72 .82)" fill="#0a383f"/>
+        <path d="M-21 1 -14 -66H8L15 1Z" fill="#ffe8c7"/>
+        <path d="M-19 -15 -17 -36H11L13 -15ZM-15 -54 -14 -66H8L9 -54Z" fill="#f06959"/>
+        <path d="M0 -66H8L15 1H0Z" fill="#512446" opacity=".3"/>
+        <path d="M-9 1V-9a5 5 0 0 1 10 0V1Z" fill="#2a3150"/>
+        <path d="M-22 -68H16 M-3 -101V-86" stroke="#152e4d" stroke-width="5"/>
+        <rect x="-15" y="-86" width="24" height="16" fill="#a3cbd9" stroke="#222f50" stroke-width="3"/>
+        <path d="M-23 -86 -3 -99 17 -86Z" fill="#fb755d"/>
+        <g id="beacon" visibility="hidden">
+          <path d="M-15 -80 -465 -127 -465 -15 -15 -74" fill="#ffefad" opacity=".21"/>
+          <circle cx="-3" cy="-78" r="67" fill="url(#halo)"/>
+          <rect x="-12" y="-84" width="18" height="12" fill="#fffed3"/>
+        </g>
+      </g>
+      <g id="prizes"></g>
+      <g id="ship">
+        <circle r="56" fill="url(#glow)"/>
+        <ellipse cy="12" rx="47" ry="10" stroke="#9cfdeb" stroke-width="2" fill="none" opacity=".65"/>
+        <g class="bob">
+          <path d="M-3 -32 -3 3 -37 3Z" fill="#a0edf0"/>
+          <path d="M1 -42 31 1 1 1Z" fill="#fff8e6"/>
+          <path d="M1 -42 10 -5 31 1Z" fill="#e1e8f6"/>
+          <path d="M-2 -44 -22 -39 -2 -34Z" fill="#ff8164"/>
+          <path d="M-43 3 41 3 24 20 -25 20Z" fill="#fb9072"/>
+          <path d="M-43 3 15 3 -25 20Z" fill="#ffc9a1"/>
+          <path d="M15 3 24 20 -25 20Z" fill="#c95c54"/>
+        </g>
+        <path d="M-29 24H14m6 0h12m-35 5h16" stroke="#99ffed" stroke-linecap="round" stroke-width="2" fill="none"/>
+      </g>
+      <g id="targets" fill="transparent"></g>
+    </svg>
+    <div id="win" hidden>
+      <h2>The beacon shines</h2>
+      <p id="result"></p>
+      <button id="again">Sail again</button>
+    </div>
+  </div>
+  <footer>
+    <span id="notice" aria-live="polite"></span>
+    <span class="keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> or WASD to sail</span>
+  </footer>
+  <div class="pad">
+    <button data-key="ArrowUp" aria-label="Sail north">↑</button>
+    <button data-key="ArrowLeft" aria-label="Sail west">←</button>
+    <button data-key="ArrowDown" aria-label="Sail south">↓</button>
+    <button data-key="ArrowRight" aria-label="Sail east">→</button>
+  </div>
+</main>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

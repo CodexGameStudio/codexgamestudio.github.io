@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex Game Studio · Make games with AI</title>
+<meta name="description" content="An independent, free game development template for Codex. Turn an idea into a design interview, approve the plan, then let Codex implement and test your first playable milestone.">
+<meta name="theme-color" content="#0b0f1f">
+<meta property="og:title" content="Codex Game Studio">
+<meta property="og:description" content="Describe a game, direct the design, and let Codex write the code. Play the demo or try the template.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codexgamestudio.github.io/">
+<meta property="og:image" content="https://codexgamestudio.github.io/site/cover.png">
+<link rel="canonical" href="https://codexgamestudio.github.io/">
+<link rel="icon" href="site/controller.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/style.css">
+<script src="site/app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM15 5V3H4v13h2"/></symbol>
+<symbol id="spark" viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M9 0h2v5h2v2h2v2h5v2h-5v2h-2v2h-2v5H9v-5H7v-2H5v-2H0V9h5V7h2V5h2Z"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6A11.65 11.65 0 0 0 8.32 23.3c.59.11.8-.25.8-.56V20.6c-3.26.7-3.94-1.37-3.94-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.6-.29-5.33-1.3-5.33-5.78 0-1.28.46-2.32 1.2-3.14-.11-.29-.51-1.48.12-3.09 0 0 .98-.32 3.21 1.2a11.3 11.3 0 0 1 5.82 0c2.23-1.52 3.21-1.2 3.21-1.2.63 1.61.23 2.8.12 3.09.74.82 1.2 1.86 1.2 3.14 0 4.49-2.73 5.48-5.33 5.77.42.36.8 1.07.8 2.16v3.17c0 .31.21.67.81.56A11.65 11.65 0 0 0 12 .6Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap bar">
+<a class="brand" href="./"><img src="site/controller.svg" width="38" height="31" alt="">Codex Game Studio</a>
+<nav aria-label="Main"><a href="#start">Quick start</a><a href="#tools">Studio tools</a><a href="#faq">FAQ</a></nav>
+<a class="gitlink" href="https://github.com/josuetries/codex-game-studio" aria-label="View the repository on GitHub"><svg><use href="#git"/></svg><span>GitHub</span><svg class="external"><use href="#arrow"/></svg></a>
+</div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="heading">
+<div class="wrap lead">
+<div class="eyebrow"><svg><use href="#spark"/></svg>Open-source game template</div>
+<h1 id="heading">Make games<br><em>with Codex.</em></h1>
+<p>Describe your idea in plain English. Choose the art, rules and engine. Codex writes the code and tests your game.</p>
+<div class="buttons">
+<a class="btn primary" href="https://github.com/josuetries/codex-game-studio/releases/latest/download/Codex-Game-Studio.zip"><svg><use href="#download"/></svg>Download template</a>
+<a class="btn secondary" href="./example/"><svg class="play" viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M4 2v16l14-8Z"/></svg>Play demo</a>
+</div>
+<div class="note">MIT license <b>·</b> Requires Codex and Python 3.11+</div>
+</div>
+</section>
+<section id="start" class="wrap start">
+<div class="how">
+<div class="eyebrow"><svg><use href="#spark"/></svg>Quick start</div>
+<h2>Start your first game</h2>
+<ol>
+<li><h3>Unzip the template</h3><p>Keep the extracted folder for future games. You’ll need <a href="https://openai.com/codex/">Codex</a> and <a href="https://www.python.org/downloads/">Python 3.11+</a> on your computer.</p></li>
+<li><h3>Create a game folder</h3><p>On Windows, double-click <code>New Project.cmd</code> and enter a new folder outside the template.</p>
+<details class="shell"><summary>Using macOS or Linux?</summary><p>Open a terminal in the extracted folder and run</p><pre><code>python3 studio.py init "$HOME/Games/MyGame"</code></pre></details>
+</li>
+<li><h3>Start the interview</h3><p>Open the new folder in Codex. Paste your prompt into a fresh chat. Choose the features you want, then review the plan before you approve the first build.</p></li>
+</ol>
+</div>
+<div class="editor">
+<div class="editor-top"><span><span aria-hidden="true" class="terminal">&gt;_</span> Starter prompt</span><button id="idea" type="button"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c1 0 2.5-1 3.5-2.5M14.5 8.5C16 6.5 17 6 18 6h3m-4-4 4 4-4 4"/></svg>Try an idea</button></div>
+<div class="editor-body">
+<label for="concept">Your game idea</label>
+<textarea id="concept" rows="4" maxlength="8000" autocomplete="off" spellcheck="false" placeholder="What do you want to play?">I want a cozy sailing game where I guide lost boats home by lighting beacons on foggy islands.</textarea>
+<div class="prompt"><strong>$new-game</strong> <span id="instructions">Interview me about my idea. Suggest missing features and let me choose the engine, art direction and team. Show me the full roadmap and first playable milestone. Wait for my approval before building.</span></div>
+<div class="copy-row"><button class="btn primary" id="copyPrompt" type="button"><svg><use href="#copy"/></svg>Copy prompt</button><span id="status" role="status">Includes your idea</span></div>
+<textarea id="manual" aria-label="Select and copy this prompt" readonly hidden rows="5"></textarea>
+<noscript>Copy the $new-game text above into Codex and add your game idea.</noscript>
+</div>
+</div>
+</section>
+<section id="tools" class="band"><div class="wrap">
+<div class="eyebrow"><svg><use href="#spark"/></svg>Studio tools</div>
+<h2>What’s in the template?</h2>
+<div class="features">
+<div><span class="pixel" aria-hidden="true">01</span><h3>A director for your idea</h3><p>Five Codex skills cover the interview, engine setup, playable milestones, gameplay checks and build reviews. Resume your plan in a new chat.</p>
+<a href="https://github.com/josuetries/codex-game-studio/blob/main/docs/Studio.md">See the workflow <svg><use href="#arrow"/></svg></a></div>
+<div><span class="pixel" aria-hidden="true">02</span><h3>Six optional specialists</h3><p>Bring in help for game design, gameplay code, art, playtesting, performance and builds. Choose a single chat or split work across your team.</p>
+<a href="https://github.com/josuetries/codex-game-studio/tree/main/.codex/agents">Explore the roles <svg><use href="#arrow"/></svg></a></div>
+<div><span class="pixel" aria-hidden="true">03</span><h3>Tests you can replay</h3><p>Ask Codex to test a real player journey and report what passed. Inspect screenshots and logs locally. Try the included Driftlight puzzle with keyboard or touch.</p>
+<a href="./example/">Play Driftlight <svg><use href="#arrow"/></svg></a></div>
+</div></div></section>
+<section class="wrap faq" id="faq">
+<div><div class="eyebrow"><svg><use href="#spark"/></svg>FAQ</div><h2>Before you build</h2></div>
+<div class="questions">
+<details><summary>Can I make a game without writing code?</summary><p>Yes. Describe what should happen, make creative decisions and let Codex implement the game. You may need to install an editor, sign in, approve permissions or try the build yourself. More complex games take multiple rounds of development and testing.</p></details>
+<details><summary>Which game engines can I use?</summary><p>There are profiles for Unity, Godot, Unreal and web projects, plus Blender for asset workflows. Other engines can use custom commands. You choose the target during planning. Each game needs its own tests. <a href="https://github.com/josuetries/codex-game-studio/blob/main/docs/Engines.md">Read the engine guide</a>.</p></details>
+<details><summary>What happens before I approve?</summary><p>Codex asks a few questions at a time and saves the draft locally in <code>docs/Plan.md</code>. The studio pauses builds and setup commands until the director records your approval. This is a workflow safeguard. Review permissions before allowing any tool to change your files.</p></details>
+<details><summary>Is it free to use?</summary><p>The template and demo are free under the MIT license. Codex access, engine licenses, assets and other services may have their own costs or terms.</p></details>
+<details><summary>Where does my idea go?</summary><p>The prompt builder runs in this tab. It sends no game ideas to a server. Copy your prompt into Codex when you’re ready. Keep your own project separate from the public template.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><span>An independent <a href="https://github.com/CodexGameStudio">Codex Game Studio</a> project</span><div><a href="https://github.com/josuetries/codex-game-studio/blob/main/LICENSE">MIT license</a><a href="https://github.com/josuetries/codex-game-studio/issues">Report an issue</a></div></div></footer>
+</body></html>
